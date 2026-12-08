@@ -1,0 +1,8 @@
+{
+  "name": "krampus-night",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "netlify dev", "sim": "node sim.mjs" },
+  "dependencies": { "@netlify/server": "latest" },
+  "engines": { "node": ">=24" }
+}

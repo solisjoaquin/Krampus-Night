@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07121f">
+<title>Krampus Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f3eee2;--mute:#9db3aa;--gold:#e8c26a;--red:#d65a4e;--green:#5fb08a;--ice:#8fd3ff;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#07121f}
+body{margin:0 auto;max-width:520px;min-height:100vh;color:var(--ink);font:15px/1.45 var(--sans);padding:20px 16px 150px;background:linear-gradient(180deg,#07121f 0%,#0b2330 45%,#0c2a24 100%) fixed}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#fff,transparent),radial-gradient(2.5px 2.5px at 160px 20px,#fff,transparent),radial-gradient(1.5px 1.5px at 230px 140px,#fff,transparent),radial-gradient(2px 2px at 60px 170px,#fff,transparent);
+ background-size:260px 200px;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:30px 200px}}
+@media (prefers-reduced-motion:reduce){#snow{animation:none}}
+#app,#bar{position:relative;z-index:1}
+h1{font:italic 500 38px/1.05 var(--serif);margin:34px 0 6px;letter-spacing:-.5px}
+h2{font:500 26px var(--serif);margin:4px 0 8px}
+.sub{color:var(--mute);margin:0 0 22px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.code{font:500 56px var(--serif);letter-spacing:.14em;color:var(--gold);margin:2px 0 4px}
+button,input{font:inherit;border:0;outline:0}
+button{cursor:pointer;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;margin:4px 0;font-weight:500;transition:transform .1s,background .2s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45}
+button.pri{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:600}
+button.dng{background:rgba(214,90,78,.18);border-color:rgba(214,90,78,.5)}
+input{width:100%;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:4px 0}
+input::placeholder{color:var(--mute)}
+input:focus{border-color:var(--gold)}
+.divider{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:12px;margin:16px 0}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.btns button{width:auto;flex:1 1 100%}
+.mvb{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:4px}
+.mvb svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{font-size:12px;letter-spacing:.04em;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass)}
+.pill.santa{color:var(--gold);border-color:rgba(232,194,106,.5)}
+.pill.krampus,.pill.ayudante{color:#ff9b8f;border-color:rgba(214,90,78,.55)}
+.pill.reno{color:var(--green);border-color:rgba(95,176,138,.5)}
+.pill.out{color:var(--mute)}
+.pill.duende{color:var(--ice);border-color:rgba(143,211,255,.45)}
+.bar{height:3px;border-radius:3px;background:var(--line);margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--gold);transition:width .25s linear}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:14px 0}
+.h{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 9px;border-radius:16px;background:var(--glass)}
+.h svg{width:64px;height:58px}
+.h .roof{fill:rgba(255,255,255,.1);stroke:var(--line)}
+.h .body{fill:rgba(255,255,255,.06);stroke:var(--line)}
+.h .win{fill:rgba(255,255,255,.14)}
+.h.b .win{fill:var(--gold);filter:drop-shadow(0 0 4px rgba(232,194,106,.8))}
+.h.b{background:rgba(95,176,138,.14);border-color:rgba(95,176,138,.4)}
+.h .pip{fill:rgba(255,255,255,.15)}.h .pip.on{fill:var(--gold)}
+.h b{font-weight:500;font-size:13px}
+.h small{color:var(--mute);font-size:10.5px;min-height:13px;letter-spacing:.02em}
+.h.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 18px rgba(232,194,106,.25)}
+.h.fz{border-color:var(--ice);border-style:dashed}
+.h:disabled{opacity:1}
+.panel{font-size:15px}
+.panel .row{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 11px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.dot.off{background:var(--mute)}.dot.sl{background:var(--ice)}.dot.du{background:var(--red)}
+.note{border-left:2px solid var(--gold);padding:2px 0 2px 12px;margin:8px 0;color:var(--gold)}
+.err{color:#ff9b8f}
+.log div{padding:3px 0;border-bottom:1px solid var(--line)}.log div:last-child{border:0}
+.log small,.mute{color:var(--mute)}
+.chat{max-height:130px;overflow:auto;font-size:14px}
+.chat b{color:var(--gold);font-weight:500}
+.roles div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+#bar{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#07121f 30%)}
+#bar .row{flex-wrap:nowrap;overflow:auto;gap:6px;margin-bottom:6px}
+#bar .row button{width:auto;flex:0 0 auto;padding:6px 12px;font-size:13px;border-radius:99px;margin:0;white-space:nowrap}
+#bar input{margin:0}
+.lang{display:flex;gap:6px;justify-content:flex-end}.lang button{width:auto;padding:5px 12px;border-radius:99px;font-size:12px;margin:0}.lang .on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--glass);flex:none}
+.av.lg{width:96px;height:96px}
+.role{display:flex;gap:14px;align-items:center}
+.rules h3{font:500 17px var(--serif);margin:16px 0 2px;color:var(--gold)}.rules h3:first-child{margin-top:0}.rules p{margin:0}
+.ov{position:fixed;inset:0;z-index:5;background:rgba(7,18,31,.97);overflow:auto;padding:20px 16px 40px;max-width:520px;margin:auto}
+</style></head><body>
+<div id="snow"></div>
+<div id="app"></div>
+<div id="bar" hidden>
+  <div class="row" id="qp"></div>
+  <input id="ci" maxlength="140" enterkeyhint="send" autocomplete="off">
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const L = {
+es: {
+  defName: "Jugador", eyebrow: "Nochebuena", sub: "Entregá los regalos. Descubrí al Krampus.", name: "Tu nombre", create: "Crear sala", or: "o unite a una", code: "Código de sala", join: "Unirme",
+  room: "Sala", share: "Compartí el código. Mínimo {n} jugadores.", host: "anfitrión", start: "Empezar partida ({n})", waitHost: "Esperando al anfitrión...", chatEmpty: "El chat de la sala aparece acá.", msg: "Escribí un mensaje",
+  round: "Ronda {r} de {l}", accs: "acusaciones", mate: "Tu compinche es {n}.", house: "Casa {i}", full: "completa", tracks: "huellas R{r}", noiseTag: "ruido R{r}", you: "(vos)", elfTag: "duende", asleep: "dormido", log: "Registro", none: "Sin novedades.",
+  role_santa: "Santa", role_reno: "Reno", role_krampus: "Krampus", role_ayudante: "Ayudante del Krampus", role_duende: "Duende",
+  sleep: "Estás dormido. Esta ronda no jugás.", elfWait: "Los duendes mandan un regalo una ronda por medio. Tu próximo regalo es en la ronda {n}.", elfGift: "Es tu turno de mandar un regalo. Elegí una casa.",
+  picked: "Elegiste la casa {i}. Podés cambiar.", pick: "Elegí una casa para esta noche.", frzTap: "Tocá la casa a congelar", frzNow: "Congelando la casa {i} (cambiar)", frz: "Congelar una casa",
+  moving: "Hay movimiento en el pueblo...", wait: "Esperando...", crossG1: "Te cruzaste con 1 persona. ¿Quién creés que es?", crossGN: "Te cruzaste con {n} personas. ¿Quién creés que es?", skip: "Pasar",
+  santaCross: "El Krampus está en tu casa. Acusalo (te quedan {n}).", infoCross: "El Krampus estuvo en tu casa. Esperando...", voteT: "Votación de Nochebuena", voteQ: "¿Quién es el Krampus?",
+  endEy: "Fin de la noche", winN: "Ganó Navidad", winG: "Ganó el Krampus", again: "Jugar de nuevo", results: "Resumen de la ronda. La noche sigue...",
+  cross1: "Te cruzaste con 1 persona.", crossN: "Te cruzaste con {n} personas.", krampusHere: "¡El Krampus estuvo en tu casa!", accFail: "Fallaste. Te quedan {n} acusaciones.",
+  noise: "¡Ruido del Krampus en la casa {h}!", elf: "{name} era un reno y quedó fuera. Ahora es duende y manda un regalo una ronda por medio, desde la ronda {r}.",
+  voteSleep: "{name} fue el más votado: no es el Krampus y se queda dormido una ronda.", voteTie: "Empate en la votación: nadie fue señalado.",
+  r_santa: "Santa descubrió al Krampus.", r_krampus: "El Krampus descubrió a Santa.", r_all: "Todas las casas tienen sus regalos.", r_dawn: "Amaneció y quedaron casas sin regalos.", r_vote: "La votación señaló al Krampus.",
+  err_roomNotFound: "Sala no encontrada", err_resumeFail: "No pudimos reconectarte", err_started: "La partida ya empezó", err_full: "Sala llena", err_internal: "Error interno",
+  crossAll: "Todos los demás están en esta casa. No hay pistas: elegí a quién acusar.", outTag: "fuera", role_out: "Fuera", outMsg: "Quedaste fuera de la partida. Podés seguir mirando y usar el chat.",
+  elfCaught: "El Krampus estuvo en la casa {h}, donde mandaste tu regalo. Quedás fuera de la partida: contale al equipo por el chat.", elfOut: "{name}, que era duende, se cruzó con el Krampus y queda fuera de la partida.",
+  duelEy: "Duelo en la oscuridad", duelRule: "Gana quien se lleve 2 manos. Carbón rompe tijeras, tijeras cortan papel, papel envuelve carbón.", duelScore: "Vos {a} - {b} Rival", duelRound: "Mano {n}", duelPick: "Elegí tu jugada.", duelWait: "Esperando a tu oponente...", duelWatch: "Hay un duelo en la noche...", duelA: "Duelista A", duelB: "Duelista B", duelSpec: "Estás mirando el duelo en vivo. No se sabe quién es quién.", duelSpecWait: "Los duelistas están eligiendo...", res_a: "gana el duelista A", res_b: "gana el duelista B",
+  mv_c: "Carbón", mv_p: "Papel de regalo", mv_t: "Tijeras", res_win: "ganaste", res_lose: "perdiste", res_tie: "empate", r_duel_santa: "Santa ganó el duelo contra el Krampus.", r_duel_krampus: "El Krampus ganó el duelo contra Santa.",
+  introEy: "Antes de empezar", ready: "Entendido", readyWait: "Esperando a los demás...", rulesBtn: "Ver reglas", close: "Cerrar", rulesT: "Reglas del juego",
+  me_santa: "Sos Santa. Dejá regalos y descubrí al Krampus cuando se cruce con vos. Nadie sabe quién sos.", me_reno: "Sos un reno. Ayudá a Santa a dejar regalos y contá en el chat lo que veas. El Krampus puede acusarte.", me_krampus: "Sos el Krampus. Robá regalos y descubrí a Santa. Nadie sabe quién sos.", me_ayudante: "Sos el ayudante del Krampus. Mezclate con el equipo y congelá casas para ayudarlo.",
+  rules: [
+    ["Objetivo", "Navidad (Santa y los renos) debe dejar 3 regalos en cada casa antes de que amanezca, en la ronda {l}. El Krampus gana si descubre a Santa o si amanece con casas incompletas."],
+    ["Cada ronda", "Elegís una casa en secreto durante 25 segundos. Santa y los renos dejan 1 regalo en la casa elegida. Cuando una casa llega a 3 regalos se bloquea y el Krampus ya no puede robarle."],
+    ["El Krampus", "Roba 1 regalo de la casa que eligió, si no está bloqueada. Nadie sabe quién es, salvo su ayudante."],
+    ["Cruces", "Si el Krampus coincide con otros jugadores en una casa, puede acusar a uno de ellos. Si acierta con un reno, ese reno sale; si acierta con Santa, gana el Krampus. Si falla, la casa queda marcada con ruido. Quienes se cruzaron con él solo saben que estuvo ahí."],
+    ["Santa", "Si se cruza con el Krampus, puede acusarlo. Si acierta, gana Navidad. Tiene 3 acusaciones por partida."],
+    ["Ayudante del Krampus", "Desde 7 jugadores. Juega para el Krampus: sus regalos no cuentan y cada 2 rondas puede congelar una casa en secreto, así los regalos que lleguen ahí esa ronda se pierden."],
+    ["Duendes", "Un reno descubierto pasa a ser duende: manda un regalo una ronda por medio. Si el Krampus cae en la casa donde manda su regalo, queda fuera de la partida."],
+    ["Duelo", "Si Santa y el Krampus se enfrentan y ya no hay nadie más a quien acusar, juegan Carbón, Papel de regalo y Tijeras al mejor de 3."],
+    ["Votación de Nochebuena", "Cuando queda una sola casa abierta, todos votan quién es el Krampus. Si aciertan, gana Navidad. Si no, el más votado duerme una ronda."],
+    ["Consejo", "Usá el chat: contá dónde estuviste, o mentí si sos del equipo del Krampus."]
+  ],
+  q: ["Sospecho de alguien.", "Me cruzaron al Krampus.", "Soy reno, lo juro.", "No fui yo."], qb: ["Sospecho", "Me cruzaron", "Soy reno", "No fui yo"]
+},
+en: {
+  defName: "Player", eyebrow: "Christmas Eve", sub: "Deliver the gifts. Unmask Krampus.", name: "Your name", create: "Create room", or: "or join one", code: "Room code", join: "Join",
+  room: "Room", share: "Share the code. At least {n} players.", host: "host", start: "Start game ({n})", waitHost: "Waiting for the host...", chatEmpty: "The room chat shows up here.", msg: "Write a message",
+  round: "Round {r} of {l}", accs: "accusations", mate: "Your partner is {n}.", house: "House {i}", full: "full", tracks: "tracks R{r}", noiseTag: "noise R{r}", you: "(you)", elfTag: "elf", asleep: "asleep", log: "Log", none: "Nothing yet.",
+  role_santa: "Santa", role_reno: "Reindeer", role_krampus: "Krampus", role_ayudante: "Krampus's Helper", role_duende: "Elf",
+  sleep: "You're asleep. You sit this round out.", elfWait: "Elves send a gift every other round. Your next gift is in round {n}.", elfGift: "It's your turn to send a gift. Pick a house.",
+  picked: "You picked house {i}. You can change it.", pick: "Pick a house for tonight.", frzTap: "Tap the house to freeze", frzNow: "Freezing house {i} (change)", frz: "Freeze a house",
+  moving: "Something is moving in town...", wait: "Waiting...", crossG1: "You ran into 1 person. Who do you think it is?", crossGN: "You ran into {n} people. Who do you think it is?", skip: "Pass",
+  santaCross: "Krampus is at your house. Accuse them ({n} left).", infoCross: "Krampus was at your house. Waiting...", voteT: "Christmas Eve vote", voteQ: "Who is Krampus?",
+  endEy: "End of the night", winN: "Christmas wins", winG: "Krampus wins", again: "Play again", results: "Round summary. The night goes on...",
+  cross1: "You ran into 1 person.", crossN: "You ran into {n} people.", krampusHere: "Krampus was at your house!", accFail: "Wrong. You have {n} accusations left.",
+  noise: "Noise from Krampus at house {h}!", elf: "{name} was a reindeer and is out. Now an elf, sending a gift every other round, starting in round {r}.",
+  voteSleep: "{name} got the most votes: not Krampus, and falls asleep for a round.", voteTie: "Vote tied: nobody was singled out.",
+  r_santa: "Santa unmasked Krampus.", r_krampus: "Krampus found Santa.", r_all: "Every house got its gifts.", r_dawn: "Dawn came with houses still missing gifts.", r_vote: "The vote pointed at Krampus.",
+  err_roomNotFound: "Room not found", err_resumeFail: "We couldn't reconnect you", err_started: "The game already started", err_full: "Room is full", err_internal: "Internal error",
+  crossAll: "Everyone else is in this house. No clues: pick who to accuse.", outTag: "out", role_out: "Out", outMsg: "You're out of the game. You can keep watching and use the chat.",
+  elfCaught: "Krampus was at house {h}, where you sent your gift. You're out of the game: tell the team in the chat.", elfOut: "{name}, an elf, ran into Krampus and is out of the game.",
+  duelEy: "Duel in the dark", duelRule: "First to win 2 hands. Coal breaks scissors, scissors cut paper, paper wraps coal.", duelScore: "You {a} - {b} Opponent", duelRound: "Hand {n}", duelPick: "Pick your move.", duelWait: "Waiting for your opponent...", duelWatch: "A duel is happening in the night...", duelA: "Duelist A", duelB: "Duelist B", duelSpec: "You are watching the duel live. Nobody knows who is who.", duelSpecWait: "The duelists are choosing...", res_a: "duelist A wins", res_b: "duelist B wins",
+  mv_c: "Coal", mv_p: "Gift wrap", mv_t: "Scissors", res_win: "you won", res_lose: "you lost", res_tie: "tie", r_duel_santa: "Santa won the duel against Krampus.", r_duel_krampus: "Krampus won the duel against Santa.",
+  introEy: "Before we start", ready: "Got it", readyWait: "Waiting for the others...", rulesBtn: "View rules", close: "Close", rulesT: "Game rules",
+  me_santa: "You are Santa. Drop gifts and unmask Krampus when he runs into you. Nobody knows who you are.", me_reno: "You are a reindeer. Help Santa drop gifts and share what you see in the chat. Krampus can accuse you.", me_krampus: "You are Krampus. Steal gifts and find Santa. Nobody knows who you are.", me_ayudante: "You are Krampus's helper. Blend in with the team and freeze houses to help him.",
+  rules: [
+    ["Goal", "Christmas (Santa and the reindeer) must leave 3 gifts in every house before dawn, in round {l}. Krampus wins if he finds Santa or if dawn comes with unfinished houses."],
+    ["Each round", "You pick a house in secret for 25 seconds. Santa and the reindeer leave 1 gift in the house they chose. When a house reaches 3 gifts it locks and Krampus can no longer steal from it."],
+    ["Krampus", "He steals 1 gift from the house he chose, if it isn't locked. Nobody knows who he is, except his helper."],
+    ["Encounters", "If Krampus lands in a house with other players, he can accuse one of them. If he hits a reindeer, that reindeer is out; if he hits Santa, Krampus wins. If he misses, the house is marked with noise. Those who met him only know he was there."],
+    ["Santa", "If Santa meets Krampus, he can accuse him. If right, Christmas wins. He has 3 accusations per game."],
+    ["Krampus's Helper", "From 7 players. Plays for Krampus: his gifts don't count and every 2 rounds he can secretly freeze a house, so gifts arriving there that round are lost."],
+    ["Elves", "A discovered reindeer becomes an elf: it sends a gift every other round. If Krampus lands in the house where it sends its gift, it is out of the game."],
+    ["Duel", "If Santa and Krampus face off and nobody else is left to accuse, they play Coal, Gift Wrap and Scissors, best of 3."],
+    ["Christmas Eve vote", "When only one house is left open, everyone votes for who Krampus is. If they are right, Christmas wins. If not, the most voted player falls asleep for a round."],
+    ["Tip", "Use the chat: tell where you were, or lie if you're on Krampus's team."]
+  ],
+  q: ["I suspect someone.", "I ran into Krampus.", "I'm a reindeer, I swear.", "It wasn't me."], qb: ["Suspicious", "Ran into him", "I'm a reindeer", "Not me"]
+}};
+const DUR = { choose: 25, cruce: 15, results: 12, vote: 45, duel: 10, intro: 45 };
+let ws, S = null, errKey = "", freezing = false, lastCode = "", rulesOpen = false;
+// Imágenes de personajes: /images/<rol>.<png|webp|jpg|jpeg>. Si ninguna carga, se muestra solo el nombre.
+const EXT = ["png", "webp", "jpg", "jpeg"], IMGR = ["santa", "reno", "krampus", "ayudante", "duende"], NAMES = { duende: ["duende", "elf"] }, GOOD = {}, BAD = new Set();
+const cands = r => (NAMES[r] || [r]).flatMap(n => EXT.map(e => `${n}.${e}`));
+const avatar = (r, sz = "") => IMGR.includes(r) && !BAD.has(r) ? `<img class="av ${sz}" alt="" src="/images/${cands(r)[GOOD[r] ?? 0]}" data-r="${r}" data-i="${GOOD[r] ?? 0}" onload="GOOD[this.dataset.r]=+this.dataset.i" onerror="imgFail(this)">` : "";
+function imgFail(el) { const r = el.dataset.r, c = cands(r), i = +el.dataset.i + 1; if (i < c.length) { el.dataset.i = i; el.src = `/images/${c[i]}`; } else { BAD.add(r); el.remove(); } }
+const MVI = {
+  c: '<svg viewBox="0 0 32 32"><path d="M7 13l6-7 10 2 4 9-3 9-10 4-8-6z"/><path d="M13 6l3 9-9-2M16 15l7-7M16 15l5 11M16 15l-6 8"/></svg>',
+  p: '<svg viewBox="0 0 32 32"><rect x="5" y="14" width="22" height="13" rx="2"/><rect x="4" y="9" width="24" height="5" rx="1.5"/><path d="M16 9v18"/><path d="M16 9c-2-5-8-4-6 0M16 9c2-5 8-4 6 0"/></svg>',
+  t: '<svg viewBox="0 0 32 32"><circle cx="9" cy="24" r="3.5"/><circle cx="23" cy="24" r="3.5"/><path d="M11.5 21.5L24 5M20.5 21.5L8 5"/></svg>'
+};
+const mvl = m => `<span class="ic">${MVI[m]}</span>${t("mv_" + m)}`;
+const duelLines = d => d.hist.map((e, i) => `<div class="mute">${t("duelRound", { n: i + 1 })}: ${mvl(e.a)} / ${mvl(e.b)}, ${t("res_" + e.r)}</div>`).join("");
+const rulesHtml = l => L[sv.lang].rules.map(([h, b]) => `<h3>${h}</h3><p>${b.replace("{l}", l)}</p>`).join("");
+function intro(g, y) {
+  return `<div class="top"><div><div class="eyebrow">${t("introEy")}</div><span class="mute" id="tm"></span></div></div><div class="bar"><i id="br"></i></div>
+  <div class="card role">${avatar(y.role, "lg")}<div><span class="pill ${y.role}">${t("role_" + y.role)}</span><p style="margin:8px 0 0">${t("me_" + y.role)}</p></div></div>
+  ${y.mate ? `<div class="mute">${t("mate", { n: S.game.players.find(p => p.id === y.mate)?.name })}</div>` : ""}
+  <div class="card rules">${rulesHtml(g.limit)}</div>
+  <button class="pri" data-a="ready" ${y.ready ? "disabled" : ""}>${t(y.ready ? "readyWait" : "ready")}</button>`;
+}
+const sv = JSON.parse(localStorage.gn || "{}");
+sv.token ||= crypto.randomUUID();
+sv.lang ||= (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en";
+const save = () => localStorage.gn = JSON.stringify(sv); save();
+const t = (k, p) => String(L[sv.lang][k] ?? L.es[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => esc(p?.[x] ?? ""));
+const tx = m => ws && ws.readyState === 1 && ws.send(JSON.stringify(m));
+
+function connect() {
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  ws.onopen = () => { if (sv.code) tx({ t: "resume", code: sv.code, token: sv.token }); };
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.t === "state") { S = m; S.t0 = Date.now(); sv.code = m.code; save(); errKey = ""; render(); }
+    else if (m.t === "error") { errKey = m.key; if (m.fatal) { delete sv.code; save(); S = null; } render(); }
+  };
+  ws.onclose = () => setTimeout(connect, 1000);
+}
+connect();
+setInterval(() => tx({ t: "ping" }), 20000);
+setInterval(() => {
+  if (!S?.game) return;
+  const left = Math.max(0, S.left - (Date.now() - S.t0)), tm = $("#tm"), br = $("#br");
+  if (tm) tm.textContent = Math.ceil(left / 1000) + " s";
+  if (br) br.style.width = Math.min(100, left / ((DUR[S.game.phase] || 1) * 10)) + "%";
+}, 250);
+
+const langSw = () => `<div class="lang">${["es", "en"].map(l => `<button data-a="lang" data-v="${l}" class="${sv.lang === l ? "on" : ""}">${l.toUpperCase()}</button>`).join("")}</div>`;
+function render() {
+  document.documentElement.lang = sv.lang;
+  $("#bar").hidden = !S;
+  $("#ci").placeholder = t("msg");
+  $("#qp").innerHTML = L[sv.lang].q.map((q, i) => `<button data-q="${esc(q)}">${esc(L[sv.lang].qb[i])}</button>`).join("");
+  $("#app").innerHTML = !S ? home() : S.game ? game() : lobby();
+  const c = $(".chat"); if (c) c.scrollTop = 1e6;
+}
+const chatBox = () => `<div class="card chat">${S.chat.map(c => `<div><b>${esc(c.name)}</b>  ${esc(c.text)}</div>`).join("") || `<span class="mute">${t("chatEmpty")}</span>`}</div>`;
+const house = (c, i, pick, y) => `<button class="h ${c.blocked ? "b" : ""} ${y.choice === i ? "sel" : ""} ${y.freeze === i ? "fz" : ""}" ${pick ? "" : "disabled"} data-a="house" data-v="${i}">
+  <svg viewBox="0 0 64 58"><path class="roof" d="M6 26 32 6l26 20z"/><rect class="body" x="12" y="26" width="40" height="20" rx="2"/><rect class="win" x="18" y="31" width="9" height="9" rx="1"/><rect class="win" x="37" y="31" width="9" height="9" rx="1"/>${[0, 1, 2].map(k => `<circle class="pip ${k < c.n ? "on" : ""}" cx="${22 + k * 10}" cy="53" r="3"/>`).join("")}</svg>
+  <b>${t("house", { i: i + 1 })}</b><small>${c.blocked ? t("full") : [c.huellas ? t("tracks", { r: c.huellas }) : "", c.ruido ? t("noiseTag", { r: c.ruido }) : ""].filter(Boolean).join(" · ") || "&nbsp;"}</small></button>`;
+
+function home() {
+  return `${langSw()}<div class="eyebrow" style="margin-top:14px">${t("eyebrow")}</div><h1>Krampus Night</h1><p class="sub">${t("sub")}</p>
+  ${errKey ? `<p class="err">${t("err_" + errKey)}</p>` : ""}
+  <input id="nm" maxlength="14" placeholder="${t("name")}" value="${esc(sv.name || "")}">
+  <button class="pri" data-a="create">${t("create")}</button>
+  <div class="divider">${t("or")}</div>
+  <input id="cd" maxlength="4" placeholder="${t("code")}" value="${esc(lastCode)}" style="text-transform:uppercase;letter-spacing:.2em;text-align:center">
+  <button data-a="join">${t("join")}</button>`;
+}
+function lobby() {
+  return `${langSw()}<div class="eyebrow" style="margin-top:14px">${t("room")}</div><div class="code">${S.code}</div><p class="sub">${t("share", { n: S.min })}</p>
+  <div class="card">${S.players.map(p => `<div class="row" style="padding:5px 0"><span class="dot ${p.on ? "" : "off"}"></span>${esc(p.name)}${p.host ? ` <span class="mute">${t("host")}</span>` : ""}</div>`).join("")}</div>
+  ${S.host ? `<button class="pri" data-a="start" ${S.players.length < S.min ? "disabled" : ""}>${t("start", { n: S.players.length })}</button>` : `<p class="mute">${t("waitHost")}</p>`}${chatBox()}`;
+}
+function game() {
+  const g = S.game, y = g.you, P = Object.fromEntries(g.players.map(p => [p.id, p])), nm = id => esc(P[id]?.name || "?");
+  const timed = !!DUR[g.phase];
+  const pick = g.phase === "choose" && !y.out && !y.sleep && (!y.duende || y.gift);
+  const rc = y.out ? "out" : y.duende ? "duende" : y.role;
+  if (g.phase === "intro") return intro(g, y);
+  let h = `<div class="top"><div><div class="eyebrow">${t("round", { r: g.round, l: g.limit })}</div><span class="mute" id="tm"></span></div>
+    <div class="who">${avatar(rc)}<span class="pill ${rc}">${t("role_" + rc)}${y.acc != null ? " · " + y.acc + " " + t("accs") : ""}</span></div></div>`;
+  h += timed ? '<div class="bar"><i id="br"></i></div>' : '<div class="bar"></div>';
+  if (y.mate) h += `<div class="mute">${t("mate", { n: P[y.mate]?.name })}</div>`;
+  h += `<div class="grid">${g.houses.map((c, i) => house(c, i, pick, y)).join("")}</div>`;
+  h += `<div class="card panel">${panel(g, y, nm)}</div>`;
+  h += `<div class="chips">${g.players.map(p => `<span class="chip"><span class="dot ${p.duende ? "du" : p.sleep ? "sl" : ""}"></span>${esc(p.name)}${p.id === S.me ? " " + t("you") : ""}${p.out ? " · " + t("outTag") : p.duende ? " · " + t("elfTag") : p.sleep ? " · " + t("asleep") : ""}</span>`).join("")}</div>`;
+  h += `<button data-a="rules">${t("rulesBtn")}</button>`;
+  h += y.notes.map(n => `<div class="note">${t(n.k, n.p)}</div>`).join("");
+  h += `<div class="card log"><div class="eyebrow" style="margin-bottom:4px">${t("log")}</div>${g.log.slice(-6).map(l => `<div><small>R${l.r}</small>  ${t(l.k, l.p)}</div>`).join("") || `<span class="mute">${t("none")}</span>`}</div>` + chatBox();
+  if (rulesOpen) h += `<div class="ov"><div class="card rules"><h2>${t("rulesT")}</h2>${rulesHtml(g.limit)}</div><button class="pri" data-a="rules">${t("close")}</button></div>`;
+  return h;
+}
+function panel(g, y, nm) {
+  const bt = (ids, a, sel) => `<div class="row btns">${ids.map(id => `<button data-a="${a}" data-v="${id}" ${sel === id ? 'class="pri"' : ""}>${nm(id)}</button>`).join("")}</div>`;
+  const c = g.cruce;
+  if (g.phase === "duel") {
+    const d = g.duel; if (!d) return t("duelWatch");
+    if (!d.me) return `<div class="eyebrow">${t("duelEy")}</div><h2>${t("duelA")} ${d.a} - ${d.b} ${t("duelB")}</h2><p class="mute">${t("duelSpec")}</p><p class="mute">${t("duelRule")}</p>${duelLines(d)}<div style="margin-top:10px">${t("duelSpecWait")}</div>`;
+    return `<div class="eyebrow">${t("duelEy")}</div><h2>${t("duelScore", { a: d.mine, b: d.theirs })}</h2><p class="mute">${t("duelRule")}</p>
+      ${duelLines(d)}
+      <div style="margin-top:10px">${d.picked ? t("duelWait") : `${t("duelPick")}<div class="row btns">${["c", "p", "t"].map(m => `<button class="mvb" data-a="mv" data-v="${m}">${MVI[m]}<span>${t("mv_" + m)}</span></button>`).join("")}</div>`}</div>`;
+  }
+  if (y.out && g.phase !== "ended") return t("outMsg");
+  if (g.phase === "choose") {
+    if (y.sleep) return t("sleep");
+    if (y.duende) return y.gift ? t("elfGift") : t("elfWait", { n: y.next });
+    let s = y.choice != null ? t("picked", { i: y.choice + 1 }) : t("pick");
+    if (y.canFreeze) s += `<button style="margin-top:10px" data-a="frz">${freezing ? t("frzTap") : y.freeze != null ? t("frzNow", { i: y.freeze + 1 }) : t("frz")}</button>`;
+    return s;
+  }
+  if (g.phase === "cruce") {
+    if (!c) return t("moving");
+    if (c.kind === "krampus") return c.done ? t("wait") : `${c.all ? t("crossAll") : t(c.n === 1 ? "crossG1" : "crossGN", { n: c.n })}${bt(c.targets, "acc")}<button class="dng" data-a="skip">${t("skip")}</button>`;
+    if (c.kind === "santa") return c.done ? t("wait") : `${t("santaCross", { n: y.acc })}${bt(c.targets, "acc")}<button class="dng" data-a="skip">${t("skip")}</button>`;
+    return t("infoCross");
+  }
+  if (g.phase === "vote") return `<h2>${t("voteT")}</h2>${t("voteQ")}${bt(g.players.filter(p => p.id !== S.me && !p.out).map(p => p.id), "vote", y.voted)}`;
+  if (g.phase === "ended") return `<div class="eyebrow">${t("endEy")}</div><h2>${t(g.winner === "navidad" ? "winN" : "winG")}</h2><p class="mute">${t(g.reason)}</p>${g.duel ? `<div style="margin-bottom:10px">${duelLines(g.duel)}</div>` : ""}<div class="roles">${g.players.map(p => `<div><span>${esc(p.name)}</span><span class="mute">${t("role_" + p.role)}</span></div>`).join("")}</div>${S.host ? `<button class="pri" style="margin-top:12px" data-a="again">${t("again")}</button>` : ""}`;
+  return t("results");
+}
+
+document.addEventListener("click", e => {
+  const q = e.target.closest("[data-q]"); if (q) return tx({ t: "chat", text: q.dataset.q });
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a, v = b.dataset.v;
+  if (a === "lang") { if ($("#nm")) sv.name = $("#nm").value.trim(); if ($("#cd")) lastCode = $("#cd").value.toUpperCase(); sv.lang = v; save(); render(); }
+  else if (a === "create" || a === "join") {
+    sv.name = $("#nm").value.trim() || t("defName"); save(); lastCode = ($("#cd")?.value || "").toUpperCase();
+    tx({ t: a, name: sv.name, token: sv.token, code: lastCode });
+  }
+  else if (a === "house") { if (freezing) { freezing = false; tx({ t: "freeze", house: +v }); } else tx({ t: "choose", house: +v }); }
+  else if (a === "frz") { freezing = !freezing; render(); }
+  else if (a === "acc") tx({ t: "accuse", target: v });
+  else if (a === "skip") tx({ t: "accuse", target: null });
+  else if (a === "vote") tx({ t: "vote", target: v });
+  else if (a === "mv") tx({ t: "duel", move: v });
+  else if (a === "start") tx({ t: "start" });
+  else if (a === "again") tx({ t: "rematch" });
+  else if (a === "ready") tx({ t: "ready" });
+  else if (a === "rules") { rulesOpen = !rulesOpen; render(); }
+});
+$("#ci").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.value.trim()) { tx({ t: "chat", text: e.target.value }); e.target.value = ""; } });
+render();
+</script></body></html>
